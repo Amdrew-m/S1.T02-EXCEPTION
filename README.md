@@ -1,5 +1,4 @@
-# S1.02-exceptions
-## Level 1 - Exceptions
+
 
 # S1.02 - Excepciones
 
@@ -44,3 +43,59 @@ Error: Index 5 out of bounds for length 3
 - **Unchecked** (`extends RuntimeException`): el compilador no obliga a gestionarlas, pero si ocurren y no se capturan, el programa se detiene.
 
 Al final, `EmptySaleException` extiende `RuntimeException`, porque una venta vacía es un error de lógica del programa y no un fallo externo.
+
+
+
+
+
+## Nivel 2 - Lectura segura del teclado
+
+### Enunciado
+ConsoleReader es una clase de utilidad con métodos static para leer datos del teclado de forma segura: byte, int, float, double, char, String y boolean (s/n). Si el usuario escribe algo incorrecto, se muestra un mensaje de error y se vuelve a pedir el dato hasta que sea válido, así la aplicación nunca se cierra por un error de entrada. En los números el error lo detecta Java (InputMismatchException); en readChar y readYesNo se lanza una excepción personalizada (InvalidInputException), porque validan reglas de la aplicación.
+
+### Estructura
+````
+src/level2/exercise1/
+├── Main.java
+├── ConsoleReaderDemo.java     → prueba todos los lectores
+├── ConsoleReader.java         → métodos static readX con un único Scanner
+└── InvalidInputException.java → excepción personalizada (checked)
+```
+### Decisiones
+- Los números usan InputMismatchException (la lanza Java).
+- readChar y readYesNo lanzan InvalidInputException porque la regla es nuestra, no de Java.
+- ✏️ Los decimales se escriben con punto (23.40).
+
+### Ejemplo de ejecución
+```
+Introduce tu edad:
+U
+Error de formato. Vuelve a intentarlo
+Introduce tu edad:
+23
+Edad: 23
+Introduce la planta:
+12.0
+Error de formato. Vuelve a intentarlo
+Introduce la planta:
+12
+Planta: 12
+Introduce el precio:
+23,40
+Error de formato. Vuelve a intentarlo
+Introduce el precio:
+23.40
+Precio: 23.4€
+¿Desea continuar? (s/n):
+J
+Error: Debes escribir s o n
+¿Desea continuar? (s/n):
+s
+La respuesta es: true
+Elige una opción (a, b, c o 1, 2, 3):
+ab
+Error: Debes escribir un solo caracter
+Elige una opción (a, b, c o 1, 2, 3):
+c
+Opción elegida: c
+```
