@@ -17,7 +17,7 @@ public class Sale {
 
 
 
-    public double calculateTotal () throws EmptySaleException{
+    public double calculateTotal () {
 
         if(productsList.isEmpty()){
             throw new EmptySaleException("Para hacer una venta primero debes añadir productos");
