@@ -54,7 +54,7 @@ Al final, `EmptySaleException` extiende `RuntimeException`, porque una venta vac
 ConsoleReader es una clase de utilidad con métodos static para leer datos del teclado de forma segura: byte, int, float, double, char, String y boolean (s/n). Si el usuario escribe algo incorrecto, se muestra un mensaje de error y se vuelve a pedir el dato hasta que sea válido, así la aplicación nunca se cierra por un error de entrada. En los números el error lo detecta Java (InputMismatchException); en readChar y readYesNo se lanza una excepción personalizada (InvalidInputException), porque validan reglas de la aplicación.
 
 ### Estructura
-````
+```
 src/level2/exercise1/
 ├── Main.java
 ├── ConsoleReaderDemo.java     → prueba todos los lectores
