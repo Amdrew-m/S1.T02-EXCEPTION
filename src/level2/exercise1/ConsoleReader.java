@@ -111,7 +111,31 @@ public class ConsoleReader {
 
     }
 
+    public static char readChar(String message){
+        while (true){
 
+            System.out.println(message);
+            String answer = SCANNER.nextLine();
+            try {
+                if (answer.length() != 1) {
+                    throw new InvalidInputException("Debes escribir un solo caracter");
+                }
+                    return answer.charAt(0);
+
+            }catch (InvalidInputException e){
+                System.out.println("Error: " + e.getMessage());
+            }
+
+
+        }
+
+    }
+
+    public  static  String readString(String message){
+        System.out.println(message);
+        String phrase = SCANNER.nextLine();
+        return phrase;
+    }
 
 
 }

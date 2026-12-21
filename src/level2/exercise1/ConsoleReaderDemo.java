@@ -18,6 +18,12 @@ public class ConsoleReaderDemo {
         boolean answer = ConsoleReader.readYesNo("¿ Desea continuar? (s/n): ");
         System.out.println("La respuesta es: " + answer );
 
+        char option = ConsoleReader.readChar("Elige una opcion (a,b c o 1,2,3): ");
+        System.out.println("Opcion elegida: " + option);
+
+        String phrase = ConsoleReader.readString("Ingresa una frase: ");
+        System.out.println("La frase es: " + phrase);
+
 
 
 
