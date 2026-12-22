@@ -36,7 +36,7 @@ public class Seat {
 
     @Override
     public  String toString(){
-        return "Seat [row: " + row +  ", Seat: " + seat + "] -> Reserved by:" + personName;
+        return "Seat [row: " + row +  ", Seat: " + seat + "] -> Reserved by: " + personName;
 
     }
 
