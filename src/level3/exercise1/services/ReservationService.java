@@ -1,4 +1,10 @@
-package level3.exercise1;
+package level3.exercise1.services;
+
+import level3.exercise1.excepciones.InvalidPersonNameException;
+import level3.exercise1.excepciones.InvalidSeatException;
+import level3.exercise1.excepciones.SeatAlreadyEmptyException;
+import level3.exercise1.excepciones.SeatAlreadyTakenException;
+import level3.exercise1.model.Seat;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,6 +1,9 @@
-package level3.exercise1;
+package level3.exercise1.utils;
 
 import level2.exercise1.ConsoleReader;
+import level3.exercise1.model.Seat;
+import level3.exercise1.services.ReservationService;
+
 import java.util.List;
 public class ConsoleUI {
 

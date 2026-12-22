@@ -1,4 +1,4 @@
-package level3.exercise1;
+package level3.exercise1.model;
 import java.util.Objects;
 
 public class Seat {

@@ -1,6 +1,4 @@
-package level3.exercise1;
-
-import javax.management.remote.SubjectDelegationPermission;
+package level3.exercise1.excepciones;
 
 public class SeatAlreadyTakenException  extends  RuntimeException{
 
