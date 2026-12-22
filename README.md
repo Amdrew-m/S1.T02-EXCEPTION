@@ -99,3 +99,41 @@ Elige una opción (a, b, c o 1, 2, 3):
 c
 Opción elegida: c
 ```
+
+## Level 3 – Reservas de cine
+
+### Enunciado
+Aplicación de consola para que los vendedores de un cine puedan reservar butacas. Al empezar, se indica el tamaño de la sala: el número de filas y las butacas que tiene cada fila (por ejemplo, 5 filas × 3 butacas = 15 butacas). Así el programa sabe qué butacas existen. Después, un menú permite ver todas las reservas o las de una persona, reservar una butaca, anular una reserva o anular todas las reservas de una persona. Si se introduce un dato incorrecto (una butaca que no existe, ya ocupada o un nombre con números), se muestra un mensaje de error y el programa sigue funcionando.
+
+### Estructura
+```
+level3.exercise1
+├── Main                  → pide filas y butacas y arranca el programa
+├── ConsoleUI             → muestra el menú, pide los datos y enseña los mensajes
+├── ReservationService    → guarda las reservas y comprueba las reglas
+├── Seat                  → una reserva: fila, butaca y nombre
+├── SeatAlreadyTakenException
+├── SeatAlreadyEmptyException
+├── InvalidSeatException
+└── InvalidPersonNameException
+```
+
+### Lo que he aprendido / decisiones
+- Cada clase tiene una sola tarea. `ReservationService` **lanza** las excepciones cuando algo no cumple las reglas, y `ConsoleUI` las **captura** y muestra el mensaje al usuario.
+- Las 4 excepciones heredan de `RuntimeException`. Por eso en `start()` uso un solo `catch (RuntimeException e)` que las atrapa todas, y el programa vuelve al menú sin romperse.
+- En `Seat` sobrescribí `equals()` y `hashCode()` para que dos butacas sean iguales si tienen la misma fila y el mismo número (el nombre no cuenta). Así `contains()` y `remove()` encuentran la butaca en la lista.
+- Reutilicé `ConsoleReader` del nivel 2 para leer números y textos sin errores de formato.
+
+### Ejemplo de ejecución
+```
+Elige una opcion: 3
+Fila: 1
+Butaca: 1
+Nombre: Ana
+Reserva realizada
+Elige una opcion: 3
+Fila: 1
+Butaca: 1
+Nombre: Luis
+Error: La butaca ya esta ocupada
+```
